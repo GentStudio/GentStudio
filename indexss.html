@@ -1,0 +1,3734 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GENT STUDIO — Independent Game Studio</title>
+<meta name="description" content="Официальный сайт независимой игровой студии Gent Studio. Наши игры, команда и будущие проекты.">
+
+<style>
+:root{
+    --red:#ff2448;
+    --blue:#246aff;
+    --bg:#06070d;
+    --panel:#0d101a;
+    --text:#f1f3fa;
+    --muted:#858ba0;
+    --line:rgba(255,255,255,.09);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:100;
+    opacity:.09;
+    background:repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,.6) 4px
+    );
+}
+
+::selection{
+    background:var(--red);
+    color:white;
+}
+
+::-webkit-scrollbar{
+    width:6px;
+}
+
+::-webkit-scrollbar-track{
+    background:#05060a;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(var(--red),var(--blue));
+    border-radius:10px;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    cursor:pointer;
+    font:inherit;
+}
+
+img,svg{
+    display:block;
+}
+
+.container{
+    width:min(1380px,88%);
+    margin:auto;
+}
+
+.mono{
+    font-family:"Courier New",monospace;
+}
+
+.red{
+    color:var(--red);
+}
+
+.blue{
+    color:#5089ff;
+}
+
+/* НАВИГАЦИЯ */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:90;
+    transition:.4s;
+    border-bottom:1px solid transparent;
+}
+
+header.scrolled{
+    background:rgba(6,7,13,.88);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);
+}
+
+.navbar{
+    height:84px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.brand-icon{
+    width:45px;
+    height:45px;
+    position:relative;
+    transform:skew(-10deg);
+}
+
+.brand-icon i{
+    display:block;
+    position:absolute;
+    height:100%;
+    width:11px;
+    background:var(--red);
+    box-shadow:0 0 18px #ff244848;
+}
+
+.brand-icon i:nth-child(1){
+    left:0;
+    height:75%;
+    top:0;
+}
+
+.brand-icon i:nth-child(2){
+    left:16px;
+    background:#e8edff;
+    box-shadow:none;
+}
+
+.brand-icon i:nth-child(3){
+    left:32px;
+    height:75%;
+    bottom:0;
+    background:var(--blue);
+    box-shadow:0 0 18px #246aff88;
+}
+
+.brand-name{
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:4px;
+    line-height:1;
+}
+
+.brand-name small{
+    display:block;
+    color:#8f98ae;
+    font-size:9px;
+    margin-top:6px;
+    letter-spacing:6px;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:35px;
+}
+
+nav a{
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#b0b5c6;
+    transition:.3s;
+    position:relative;
+}
+
+nav a:hover,
+nav a.active{
+    color:white;
+}
+
+nav a::after{
+    content:"";
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg,var(--red),var(--blue));
+    position:absolute;
+    bottom:-10px;
+    left:0;
+    transition:.3s;
+}
+
+nav a:hover::after,
+nav a.active::after{
+    width:100%;
+}
+
+.nav-status{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#8b93a8;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+    background:var(--red);
+    border-radius:50%;
+    box-shadow:0 0 12px var(--red);
+    animation:blink 2s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.3;}
+}
+
+.mobile-toggle{
+    display:none;
+    color:white;
+    background:none;
+    border:1px solid var(--line);
+    padding:10px 15px;
+    font-size:20px;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+.hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:-5;
+    background:
+        radial-gradient(ellipse at 78% 44%,#0e2864 0%,transparent 48%),
+        radial-gradient(ellipse at 34% 55%,#4d0a1d 0%,transparent 50%),
+        #06070e;
+}
+
+.hero-art{
+    position:absolute;
+    inset:0;
+    height:100%;
+    width:100%;
+    z-index:-4;
+}
+
+.hero-art svg{
+    width:100%;
+    height:100%;
+}
+
+.hero-shade{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(90deg,#06070deb 0%,#06070d98 35%,transparent 75%),
+        linear-gradient(0deg,#06070d 0%,transparent 25%,transparent 75%,#06070d60);
+    z-index:-3;
+}
+
+#particles{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    pointer-events:none;
+}
+
+.hero-content{
+    padding-top:100px;
+    padding-bottom:110px;
+    position:relative;
+}
+
+.hero-label{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    font-size:12px;
+    color:#a4b0cb;
+    letter-spacing:4px;
+    margin-bottom:30px;
+    animation:appear 1s ease both;
+}
+
+.hero-label::before{
+    content:"";
+    height:2px;
+    width:45px;
+    background:var(--red);
+    box-shadow:0 0 12px var(--red);
+}
+
+.hero h1{
+    font-size:clamp(74px,12vw,185px);
+    line-height:.84;
+    font-weight:1000;
+    letter-spacing:-7px;
+    text-transform:uppercase;
+    position:relative;
+    width:fit-content;
+    animation:appear 1s .15s ease both;
+}
+
+.hero h1 .gent{
+    display:block;
+    color:white;
+    text-shadow:
+        -3px 0 0 #ff20496b,
+        3px 0 0 #246aff77;
+}
+
+.hero h1 .studio{
+    display:block;
+    color:transparent;
+    -webkit-text-stroke:1.5px #b2c1df;
+    margin-top:12px;
+    letter-spacing:-5px;
+}
+
+.hero h1:hover .gent{
+    animation:glitch .4s steps(2);
+}
+
+@keyframes glitch{
+    0%{transform:translateX(0);}
+    20%{transform:translateX(-5px);text-shadow:6px 0 red;}
+    40%{transform:translateX(5px);text-shadow:-6px 0 blue;}
+    60%{transform:translateX(-3px);}
+    100%{transform:none;}
+}
+
+.hero-description{
+    font-size:clamp(17px,1.6vw,23px);
+    max-width:560px;
+    line-height:1.65;
+    color:#b8bfd0;
+    margin-top:35px;
+    animation:appear 1s .3s ease both;
+}
+
+.hero-description strong{
+    color:white;
+    font-weight:600;
+}
+
+.hero-buttons{
+    margin-top:40px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    animation:appear 1s .45s ease both;
+}
+
+.btn{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    min-height:56px;
+    padding:0 30px;
+    border:1px solid transparent;
+    text-transform:uppercase;
+    letter-spacing:1.8px;
+    font-size:12px;
+    font-weight:800;
+    transition:.3s;
+    position:relative;
+    color:white;
+    background:none;
+}
+
+.btn-primary{
+    background:var(--red);
+    box-shadow:0 0 40px #ff24482b;
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+    background:#ff4161;
+    box-shadow:0 0 40px #ff244866;
+}
+
+.btn-secondary{
+    border-color:#526689;
+    background:#0d17334f;
+}
+
+.btn-secondary:hover{
+    background:#246aff2b;
+    border-color:var(--blue);
+    transform:translateY(-4px);
+    box-shadow:0 0 35px #246aff33;
+}
+
+.btn span{
+    font-size:20px;
+    transition:.3s;
+}
+
+.btn:hover span{
+    transform:translateX(5px);
+}
+
+.hero-bottom{
+    position:absolute;
+    bottom:35px;
+    width:88%;
+    left:6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#727c98;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.scroll-indicator{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.mouse{
+    width:21px;
+    height:32px;
+    border:1px solid #66728c;
+    border-radius:15px;
+    position:relative;
+}
+
+.mouse::after{
+    content:"";
+    width:3px;
+    height:7px;
+    border-radius:5px;
+    background:white;
+    position:absolute;
+    left:8px;
+    top:5px;
+    animation:scroll 2s infinite;
+}
+
+@keyframes scroll{
+    0%{opacity:0;transform:translateY(0);}
+    30%{opacity:1;}
+    100%{opacity:0;transform:translateY(12px);}
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(35px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.moon{
+    animation:moonGlow 6s ease-in-out infinite;
+}
+
+@keyframes moonGlow{
+    50%{opacity:.75;}
+}
+
+/* ОБЩИЕ ЭЛЕМЕНТЫ */
+
+.section{
+    padding:130px 0;
+    position:relative;
+}
+
+.section-kicker{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:3px;
+    color:#7e8aa9;
+    margin-bottom:20px;
+}
+
+.section-kicker::before{
+    content:"";
+    width:30px;
+    height:2px;
+    background:linear-gradient(90deg,var(--red),var(--blue));
+}
+
+.section-title{
+    font-size:clamp(42px,6vw,85px);
+    line-height:1;
+    text-transform:uppercase;
+    font-weight:1000;
+    letter-spacing:-3px;
+}
+
+.section-title .outline{
+    color:transparent;
+    -webkit-text-stroke:1px #828ca6;
+}
+
+.section-heading{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:25px;
+    margin-bottom:55px;
+}
+
+.section-heading p{
+    max-width:360px;
+    color:var(--muted);
+    line-height:1.7;
+    font-size:15px;
+}
+
+.reveal{
+    transition:opacity .8s,transform .8s;
+}
+
+.js .reveal:not(.visible){
+    opacity:0;
+    transform:translateY(40px);
+}
+
+/* БЕГУЩАЯ СТРОКА */
+
+.marquee{
+    overflow:hidden;
+    border-block:1px solid var(--line);
+    background:#0a0c14;
+    padding:22px 0;
+    white-space:nowrap;
+}
+
+.marquee-content{
+    display:flex;
+    width:max-content;
+    animation:marquee 32s linear infinite;
+}
+
+.marquee-group{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    padding-right:50px;
+}
+
+.marquee span{
+    font-weight:900;
+    letter-spacing:3px;
+    font-size:17px;
+    text-transform:uppercase;
+    color:#60677f;
+}
+
+.marquee b{
+    color:var(--red);
+    font-size:24px;
+}
+
+.marquee b:nth-of-type(even){
+    color:var(--blue);
+}
+
+@keyframes marquee{
+    to{transform:translateX(-50%);}
+}
+
+/* О НАС */
+
+.about{
+    background:radial-gradient(ellipse at 0% 50%,#16102b 0%,transparent 45%);
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:100px;
+    align-items:center;
+}
+
+.about-text p{
+    font-size:18px;
+    line-height:1.9;
+    margin-top:25px;
+    color:#9da6bd;
+}
+
+.about-text strong{
+    color:white;
+}
+
+.about-visual{
+    min-height:430px;
+    position:relative;
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 25% 40%,#8a102b55,transparent 50%),
+        radial-gradient(circle at 80% 65%,#123c9666,transparent 50%),
+        #0b0d16;
+}
+
+.about-visual::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+        linear-gradient(#ffffff08 1px,transparent 1px),
+        linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+    background-size:35px 35px;
+}
+
+.about-symbol{
+    width:230px;
+    height:230px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.about-symbol .brand-icon{
+    transform:skew(-10deg) scale(3);
+}
+
+.orbit{
+    position:absolute;
+    inset:0;
+    border:1px solid #4775e177;
+    border-radius:50%;
+    animation:rotate 18s linear infinite;
+}
+
+.orbit::after{
+    content:"";
+    position:absolute;
+    top:10px;
+    left:55px;
+    width:9px;
+    height:9px;
+    background:#477eff;
+    border-radius:50%;
+    box-shadow:0 0 20px #246aff;
+}
+
+.orbit.second{
+    inset:-40px;
+    border-color:#ff244840;
+    animation-direction:reverse;
+    animation-duration:24s;
+}
+
+.orbit.second::after{
+    background:#ff2448;
+    box-shadow:0 0 20px #ff2448;
+    top:20px;
+    left:70px;
+}
+
+@keyframes rotate{
+    to{transform:rotate(360deg);}
+}
+
+.about-corner{
+    position:absolute;
+    color:#75819d;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.about-corner.tl{
+    top:20px;
+    left:20px;
+}
+
+.about-corner.br{
+    bottom:20px;
+    right:20px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    margin-top:65px;
+    border:1px solid var(--line);
+}
+
+.stat{
+    padding:35px;
+    border-right:1px solid var(--line);
+}
+
+.stat:last-child{
+    border:none;
+}
+
+.stat-number{
+    display:block;
+    font-size:65px;
+    font-weight:1000;
+    letter-spacing:-3px;
+    line-height:1;
+}
+
+.stat-label{
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-top:15px;
+}
+
+/* ИГРЫ */
+
+.games{
+    background:
+        radial-gradient(ellipse at 100% 50%,#0b1a3e 0%,transparent 40%);
+}
+
+.games-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+}
+
+.game-card{
+    position:relative;
+    overflow:hidden;
+    min-height:410px;
+    border:1px solid #ffffff13;
+    background:#101624;
+    cursor:pointer;
+    transition:transform .5s,border-color .4s,box-shadow .4s;
+    isolation:isolate;
+}
+
+.game-card:first-child{
+    grid-column:1/-1;
+    min-height:525px;
+}
+
+.game-card:hover{
+    transform:translateY(-7px);
+    border-color:var(--accent);
+    box-shadow:0 17px 45px #0008;
+}
+
+.game-card:focus-visible{
+    outline:2px solid white;
+    outline-offset:5px;
+}
+
+.game-art{
+    position:absolute;
+    inset:0;
+    z-index:-3;
+    transition:transform .8s cubic-bezier(.22,.61,.36,1);
+}
+
+.game-art svg{
+    width:100%;
+    height:100%;
+}
+
+.game-card:hover .game-art{
+    transform:scale(1.07);
+}
+
+.game-overlay{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(0deg,#05070efc 0%,#080b1490 45%,transparent 85%),
+        linear-gradient(90deg,#06081365,transparent 80%);
+    z-index:-1;
+}
+
+.game-card:first-child .game-overlay{
+    background:
+        linear-gradient(90deg,#080912e8 0%,#08091266 55%,transparent),
+        linear-gradient(0deg,#060710ce,transparent 70%);
+}
+
+.game-card::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    height:3px;
+    width:0;
+    background:var(--accent);
+    transition:width .5s;
+}
+
+.game-card:hover::after{
+    width:100%;
+}
+
+.game-top{
+    position:absolute;
+    top:25px;
+    left:28px;
+    right:28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.game-id{
+    font-size:12px;
+    letter-spacing:3px;
+    color:#c5cada;
+}
+
+.game-badge{
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    padding:9px 13px;
+    border:1px solid #ffffff28;
+    background:#0b0e1c88;
+    backdrop-filter:blur(8px);
+}
+
+.game-info{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:35px;
+}
+
+.game-card:first-child .game-info{
+    padding:55px;
+}
+
+.game-genre{
+    font-size:11px;
+    color:var(--accent);
+    letter-spacing:3px;
+    font-weight:bold;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.game-title{
+    font-size:clamp(28px,3.5vw,48px);
+    line-height:1.04;
+    font-weight:1000;
+    text-transform:uppercase;
+    letter-spacing:-1.5px;
+    max-width:80%;
+}
+
+.game-card:first-child .game-title{
+    font-size:clamp(45px,6vw,88px);
+    max-width:700px;
+}
+
+.game-desc{
+    max-width:450px;
+    margin-top:15px;
+    color:#aeb6cd;
+    font-size:15px;
+    line-height:1.6;
+}
+
+.game-link{
+    margin-top:22px;
+    color:white;
+    font-weight:bold;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    display:inline-flex;
+    gap:15px;
+    align-items:center;
+}
+
+.game-link span{
+    color:var(--accent);
+    font-size:23px;
+    transition:.3s;
+}
+
+.game-card:hover .game-link span{
+    transform:translateX(8px);
+}
+
+.game-arrow{
+    position:absolute;
+    bottom:35px;
+    right:35px;
+    font-size:35px;
+    color:#ffffff50;
+    transition:.4s;
+}
+
+.game-card:hover .game-arrow{
+    color:white;
+    transform:translate(5px,-5px);
+}
+
+/* ОЖИДАЕМЫЕ ПРОЕКТЫ */
+
+.upcoming{
+    background:
+        radial-gradient(ellipse at 10% 60%,#410b1b55,transparent 50%),
+        #080a11;
+    border-block:1px solid var(--line);
+}
+
+.upcoming-list{
+    border-top:1px solid #ffffff1c;
+}
+
+.upcoming-item{
+    display:grid;
+    grid-template-columns:65px 165px 1fr auto;
+    gap:30px;
+    align-items:center;
+    padding:28px 12px;
+    border-bottom:1px solid #ffffff1c;
+    transition:.4s;
+    position:relative;
+    cursor:pointer;
+}
+
+.upcoming-item:hover{
+    background:linear-gradient(90deg,#ff24480c,#246aff0c);
+    padding-left:25px;
+}
+
+.upcoming-number{
+    font-size:16px;
+    letter-spacing:2px;
+    color:#5e667d;
+}
+
+.upcoming-cover{
+    height:105px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid #ffffff12;
+}
+
+.upcoming-cover svg{
+    height:100%;
+    width:100%;
+    transition:.6s;
+}
+
+.upcoming-item:hover svg{
+    transform:scale(1.1);
+}
+
+.upcoming-info h3{
+    font-size:clamp(23px,3.5vw,42px);
+    font-weight:900;
+    letter-spacing:-1px;
+}
+
+.upcoming-info p{
+    color:#8e97ae;
+    font-size:14px;
+    margin-top:10px;
+    letter-spacing:1px;
+}
+
+.upcoming-status{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#b4bfd4;
+    border:1px solid #ffffff24;
+    padding:14px 18px;
+    text-transform:uppercase;
+    font-size:10px;
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+
+.upcoming-status::before{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 10px var(--accent);
+}
+
+/* КОМАНДА */
+
+.team{
+    background:
+        radial-gradient(ellipse at 50% 100%,#101e4644,transparent 65%);
+}
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:28px;
+}
+
+.member{
+    padding:45px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid #ffffff15;
+    transition:.4s;
+    background:#0c0f19;
+}
+
+.member:hover{
+    transform:translateY(-7px);
+    border-color:var(--accent);
+}
+
+.member::before{
+    content:"";
+    position:absolute;
+    right:-130px;
+    top:-150px;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    background:var(--accent);
+    filter:blur(135px);
+    opacity:.16;
+}
+
+.member::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    height:3px;
+    width:100px;
+    background:var(--accent);
+    transition:.5s;
+}
+
+.member:hover::after{
+    width:100%;
+}
+
+.member-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:35px;
+}
+
+.avatar{
+    width:112px;
+    height:112px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--accent);
+    background:#080a12;
+    overflow:hidden;
+}
+
+.avatar::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:.2;
+    background:
+        repeating-linear-gradient(45deg,var(--accent) 0 1px,transparent 1px 9px);
+}
+
+.avatar span{
+    font-size:75px;
+    font-weight:1000;
+    position:relative;
+    color:var(--accent);
+    text-shadow:0 0 30px var(--accent);
+    font-style:italic;
+}
+
+.member-id{
+    color:#5b637b;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+.member h3{
+    position:relative;
+    font-size:clamp(32px,4vw,58px);
+    font-weight:900;
+    letter-spacing:-2px;
+    margin-bottom:15px;
+    overflow-wrap:anywhere;
+}
+
+.member-sub{
+    font-size:11px;
+    letter-spacing:3px;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:30px;
+}
+
+.roles{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    position:relative;
+}
+
+.role{
+    padding:11px 15px;
+    border:1px solid #ffffff1a;
+    background:#ffffff04;
+    font-size:14px;
+    color:#b7bfd6;
+}
+
+.member-description{
+    margin-top:30px;
+    padding-top:25px;
+    border-top:1px solid var(--line);
+    color:#8993ab;
+    line-height:1.8;
+    font-size:15px;
+    position:relative;
+}
+
+/* ФИНАЛЬНЫЙ БЛОК */
+
+.final{
+    position:relative;
+    text-align:center;
+    padding:140px 0;
+    overflow:hidden;
+    border-top:1px solid var(--line);
+    background:
+        radial-gradient(ellipse at 15% 100%,#b4163630,transparent 50%),
+        radial-gradient(ellipse at 85% 100%,#144cae40,transparent 50%);
+}
+
+.final h2{
+    font-size:clamp(38px,7vw,105px);
+    font-weight:1000;
+    line-height:.98;
+    letter-spacing:-4px;
+    text-transform:uppercase;
+}
+
+.final h2 span{
+    background:linear-gradient(90deg,#ff2448,#f05782,#7876f8,#246aff);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.final p{
+    margin-top:25px;
+    font-size:17px;
+    color:#96a0b8;
+}
+
+.final .btn{
+    margin-top:35px;
+}
+
+/* ПОДВАЛ */
+
+footer{
+    border-top:1px solid var(--line);
+    padding:65px 0 30px;
+    background:#05060b;
+}
+
+.footer-main{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:40px;
+    margin-bottom:65px;
+}
+
+.footer-info{
+    max-width:380px;
+}
+
+.footer-info p{
+    color:#737d96;
+    line-height:1.7;
+    font-size:14px;
+    margin-top:22px;
+}
+
+.footer-links{
+    display:flex;
+    gap:85px;
+}
+
+.footer-col h4{
+    font-size:12px;
+    letter-spacing:2px;
+    color:white;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.footer-col a{
+    display:block;
+    color:#7f89a1;
+    margin:13px 0;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer-col a:hover{
+    color:white;
+    transform:translateX(4px);
+}
+
+.footer-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:25px;
+    border-top:1px solid var(--line);
+    color:#626d85;
+    font-size:12px;
+}
+
+.back-top{
+    color:#9da8bf;
+    transition:.3s;
+}
+
+.back-top:hover{
+    color:var(--red);
+}
+
+/* МОДАЛЬНЫЕ ОКНА */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:#02030ad9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    backdrop-filter:blur(12px);
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.modal.open{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-box{
+    width:min(800px,100%);
+    max-height:90vh;
+    overflow-y:auto;
+    border:1px solid #ffffff23;
+    background:#0c101c;
+    position:relative;
+    transform:translateY(35px);
+    transition:.35s;
+    box-shadow:0 40px 120px #000b;
+}
+
+.modal.open .modal-box{
+    transform:translateY(0);
+}
+
+.modal-close{
+    width:45px;
+    height:45px;
+    border:1px solid #ffffff40;
+    background:#06070dc9;
+    color:white;
+    font-size:23px;
+    position:absolute;
+    right:20px;
+    top:20px;
+    z-index:5;
+    transition:.3s;
+}
+
+.modal-close:hover{
+    background:var(--red);
+}
+
+.modal-art{
+    height:290px;
+    overflow:hidden;
+}
+
+.modal-art svg{
+    width:100%;
+    height:100%;
+}
+
+.modal-content{
+    padding:35px;
+}
+
+.modal-content h2{
+    font-size:clamp(29px,4vw,48px);
+    line-height:1.05;
+    letter-spacing:-1px;
+    margin:15px 0 20px;
+}
+
+.modal-content p{
+    color:#a7b0c8;
+    font-size:16px;
+    line-height:1.8;
+}
+
+.modal-meta{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.modal-meta span{
+    border:1px solid #ffffff1c;
+    background:#ffffff04;
+    padding:12px 18px;
+    color:#a1abc5;
+    font-size:13px;
+}
+
+.modal-note{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:13px!important;
+    color:#737f9e!important;
+}
+
+#progress{
+    position:fixed;
+    left:0;
+    top:0;
+    width:0;
+    height:3px;
+    z-index:150;
+    background:linear-gradient(90deg,var(--red),#ac4bff,var(--blue));
+}
+
+/* АДАПТАЦИЯ */
+
+@media(max-width:1050px){
+
+    nav{
+        gap:20px;
+    }
+
+    nav a{
+        font-size:11px;
+    }
+
+    .nav-status{
+        display:none;
+    }
+
+    .about-grid{
+        gap:45px;
+    }
+
+    .game-card{
+        min-height:380px;
+    }
+
+    .upcoming-item{
+        grid-template-columns:45px 130px 1fr auto;
+        gap:20px;
+    }
+
+    .upcoming-cover{
+        height:90px;
+    }
+}
+
+@media(max-width:800px){
+
+    .container{
+        width:90%;
+    }
+
+    .navbar{
+        height:70px;
+    }
+
+    .mobile-toggle{
+        display:block;
+    }
+
+    nav{
+        display:none;
+        flex-direction:column;
+        align-items:flex-start;
+        position:absolute;
+        top:70px;
+        left:0;
+        right:0;
+        background:#090c15fa;
+        padding:30px 5%;
+        border-bottom:1px solid var(--line);
+        gap:25px;
+    }
+
+    nav.open{
+        display:flex;
+    }
+
+    nav a{
+        font-size:15px;
+    }
+
+    .hero h1{
+        font-size:clamp(67px,15vw,120px);
+        letter-spacing:-4px;
+    }
+
+    .hero h1 .studio{
+        letter-spacing:-3px;
+    }
+
+    .hero-label{
+        font-size:10px;
+        letter-spacing:2px;
+    }
+
+    .hero-shade{
+        background:
+            linear-gradient(90deg,#06070dd9,transparent 100%),
+            linear-gradient(0deg,#06070d,transparent 80%);
+    }
+
+    .hero-bottom{
+        width:90%;
+        left:5%;
+    }
+
+    .hero-bottom>span{
+        display:none;
+    }
+
+    .section{
+        padding:85px 0;
+    }
+
+    .section-heading{
+        align-items:flex-start;
+        flex-direction:column;
+        margin-bottom:35px;
+    }
+
+    .section-title{
+        letter-spacing:-2px;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about-visual{
+        min-height:350px;
+    }
+
+    .about-text p{
+        font-size:16px;
+    }
+
+    .stats{
+        margin-top:35px;
+    }
+
+    .stat{
+        padding:20px;
+    }
+
+    .stat-number{
+        font-size:48px;
+    }
+
+    .stat-label{
+        font-size:10px;
+        letter-spacing:1px;
+    }
+
+    .games-grid{
+        grid-template-columns:1fr;
+    }
+
+    .game-card:first-child{
+        min-height:450px;
+    }
+
+    .game-card:first-child .game-info,
+    .game-info{
+        padding:25px;
+    }
+
+    .game-card:first-child .game-title{
+        font-size:48px;
+    }
+
+    .game-arrow{
+        display:none;
+    }
+
+    .game-title{
+        max-width:100%;
+    }
+
+    .upcoming-item{
+        grid-template-columns:35px 100px 1fr;
+        gap:15px;
+        padding:22px 0;
+    }
+
+    .upcoming-cover{
+        height:80px;
+    }
+
+    .upcoming-status{
+        grid-column:3;
+        width:fit-content;
+        font-size:9px;
+        padding:9px 12px;
+    }
+
+    .upcoming-info p{
+        font-size:12px;
+    }
+
+    .team-grid{
+        grid-template-columns:1fr;
+    }
+
+    .member{
+        padding:30px;
+    }
+
+    .final{
+        padding:90px 0;
+    }
+
+    .final h2{
+        letter-spacing:-2px;
+    }
+
+    .footer-main{
+        flex-direction:column;
+    }
+
+    .footer-links{
+        gap:50px;
+    }
+
+    .footer-bottom{
+        gap:20px;
+        flex-wrap:wrap;
+    }
+}
+
+@media(max-width:480px){
+
+    .hero-description{
+        font-size:16px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .hero-label{
+        margin-bottom:23px;
+    }
+
+    .hero-content{
+        padding-top:110px;
+    }
+
+    .hero h1{
+        font-size:18vw;
+    }
+
+    .brand-name{
+        font-size:20px;
+    }
+
+    .stat{
+        padding:17px 10px;
+    }
+
+    .stat-number{
+        font-size:38px;
+    }
+
+    .stat-label{
+        font-size:9px;
+    }
+
+    .game-card{
+        min-height:370px;
+    }
+
+    .game-card:first-child .game-title{
+        font-size:39px;
+    }
+
+    .game-top{
+        left:20px;
+        right:20px;
+    }
+
+    .upcoming-item{
+        grid-template-columns:25px 75px 1fr;
+        gap:12px;
+    }
+
+    .upcoming-info h3{
+        font-size:21px;
+    }
+
+    .upcoming-number{
+        font-size:12px;
+    }
+
+    .upcoming-cover{
+        height:70px;
+    }
+
+    .upcoming-status{
+        white-space:normal;
+        letter-spacing:1px;
+    }
+
+    .footer-links{
+        gap:25px;
+        flex-wrap:wrap;
+    }
+
+    .modal-art{
+        height:200px;
+    }
+
+    .modal-content{
+        padding:25px;
+    }
+
+    .about-symbol{
+        transform:scale(.8);
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+
+    .js .reveal{
+        opacity:1!important;
+        transform:none!important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<header id="header">
+
+    <div class="container navbar">
+
+        <a href="#home" class="brand">
+            <div class="brand-icon" aria-hidden="true">
+                <i></i><i></i><i></i>
+            </div>
+
+            <div class="brand-name">
+                GENT
+                <small>STUDIO</small>
+            </div>
+        </a>
+
+        <nav id="nav">
+            <a href="#home" class="active">Главная</a>
+            <a href="#about">О студии</a>
+            <a href="#games">Игры</a>
+            <a href="#upcoming">В разработке</a>
+            <a href="#team">Команда</a>
+        </nav>
+
+        <div class="nav-status mono">
+            <div class="status-dot"></div>
+            INDIE STUDIO
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggle"
+                aria-label="Открыть меню" aria-expanded="false">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-art">
+
+        <svg viewBox="0 0 1600 900"
+             preserveAspectRatio="xMidYMid slice"
+             aria-hidden="true">
+
+            <defs>
+
+                <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#080917"/>
+                    <stop offset="45%" stop-color="#24102c"/>
+                    <stop offset="100%" stop-color="#082563"/>
+                </linearGradient>
+
+                <radialGradient id="redGlow">
+                    <stop offset="0%" stop-color="#ff183f" stop-opacity=".55"/>
+                    <stop offset="100%" stop-color="#ff183f" stop-opacity="0"/>
+                </radialGradient>
+
+                <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff6477"/>
+                    <stop offset="100%" stop-color="#b50936"/>
+                </linearGradient>
+
+                <linearGradient id="hotelWall">
+                    <stop offset="0%" stop-color="#080a18"/>
+                    <stop offset="100%" stop-color="#101a38"/>
+                </linearGradient>
+
+                <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#101e42"/>
+                    <stop offset="100%" stop-color="#03050e"/>
+                </linearGradient>
+
+                <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#192d55"/>
+                    <stop offset="100%" stop-color="#090e20"/>
+                </linearGradient>
+
+                <filter id="blur">
+                    <feGaussianBlur stdDeviation="13"/>
+                </filter>
+
+                <pattern id="windows" width="46" height="48"
+                         patternUnits="userSpaceOnUse">
+                    <rect x="8" y="9" width="22" height="25"
+                          fill="#05091a" stroke="#213665"/>
+                    <rect x="10" y="10" width="2" height="23"
+                          fill="#254579"/>
+                    <path d="M19 9V34M8 20H30"
+                          stroke="#172443" stroke-width="2"/>
+                </pattern>
+
+            </defs>
+
+            <rect width="1600" height="900" fill="url(#sky)"/>
+
+            <circle cx="1110" cy="340" r="530"
+                    fill="url(#redGlow)"/>
+
+            <g class="moon">
+                <circle cx="1110" cy="325" r="180"
+                        fill="#ff1747" opacity=".3" filter="url(#blur)"/>
+                <circle cx="1110" cy="325" r="164" fill="url(#sun)"/>
+            </g>
+
+            <g fill="#2d1538" opacity=".65">
+                <rect x="790" y="250" width="640" height="5"/>
+                <rect x="900" y="285" width="380" height="8"/>
+                <rect x="680" y="314" width="810" height="13"/>
+                <rect x="910" y="354" width="480" height="18"/>
+                <rect x="720" y="405" width="730" height="22"/>
+            </g>
+
+            <path d="M0 580
+                     L170 400 L300 530 L440 350 L570 490
+                     L700 390 L840 510 L930 400 L1100 560
+                     L1260 390 L1400 480 L1600 310
+                     V900H0Z"
+                  fill="#101a38"/>
+
+            <path d="M0 620
+                     L200 470 L450 590 L620 490 L780 610
+                     L930 480 L1090 635 L1320 480 L1490 550
+                     L1600 475 V900H0Z"
+                  fill="#0a1024"/>
+
+            <!-- Здание -->
+
+            <g>
+
+                <rect x="810" y="425" width="650" height="245"
+                      fill="#060a17"/>
+
+                <rect x="825" y="438" width="620" height="217"
+                      fill="url(#windows)"/>
+
+                <rect x="965" y="335" width="350" height="330"
+                      fill="url(#hotelWall)"/>
+
+                <rect x="975" y="348" width="330" height="300"
+                      fill="url(#windows)"/>
+
+                <rect x="950" y="325" width="380" height="17"
+                      fill="#050916"/>
+
+                <rect x="800" y="415" width="670" height="12"
+                      fill="#040812"/>
+
+                <path d="M965 335V665M1315 335V665"
+                      stroke="#244278" stroke-width="3"/>
+
+                <path d="M965 335H1315M810 425H965"
+                      stroke="#ff2448" stroke-width="2" opacity=".75"/>
+
+                <path d="M1315 425H1460V665"
+                      stroke="#246aff" stroke-width="3" fill="none"/>
+
+                <g fill="#ff3857">
+                    <rect x="986" y="394" width="20" height="23"/>
+                    <rect x="1124" y="490" width="20" height="23"/>
+                    <rect x="1216" y="442" width="20" height="23"/>
+                    <rect x="894" y="538" width="20" height="23"/>
+                </g>
+
+                <g fill="#508aff">
+                    <rect x="1078" y="442" width="20" height="23"/>
+                    <rect x="1262" y="538" width="20" height="23"/>
+                    <rect x="1400" y="490" width="20" height="23"/>
+                    <rect x="1354" y="586" width="20" height="23"/>
+                    <rect x="1032" y="538" width="20" height="23"/>
+                </g>
+
+                <!-- Антенна -->
+
+                <path d="M1120 325V215M1090 245H1150
+                         M1105 230H1135M1080 325L1120 260L1160 325"
+                      stroke="#111325" stroke-width="5" fill="none"/>
+
+                <circle cx="1120" cy="213" r="5"
+                        fill="#ff2448" class="moon"/>
+
+                <!-- Вход -->
+
+                <rect x="1070" y="565" width="140" height="105"
+                      fill="#020611"/>
+
+                <rect x="1083" y="575" width="114" height="95"
+                      fill="#1a2550"/>
+
+                <rect x="1094" y="585" width="92" height="85"
+                      fill="#080a1b"/>
+
+                <path d="M1140 585V670M1094 585H1186"
+                      stroke="#ff3053" stroke-width="3"/>
+
+                <rect x="1050" y="552" width="180" height="12"
+                      fill="#254e9c"/>
+
+                <path d="M1040 556H1235"
+                      stroke="#408aff" stroke-width="3"/>
+
+                <!-- Фигура -->
+
+                <g fill="#02040b">
+                    <ellipse cx="1140" cy="609" rx="8" ry="10"/>
+                    <path d="M1130 620
+                             Q1140 610 1150 620
+                             L1155 645H1147L1146 670H1135
+                             L1134 645H1125Z"/>
+                </g>
+
+            </g>
+
+            <!-- Земля -->
+
+            <rect x="0" y="665" width="1600" height="235"
+                  fill="url(#ground)"/>
+
+            <path d="M1090 665H1190L1530 900H620Z"
+                  fill="url(#road)"/>
+
+            <path d="M1090 665L620 900"
+                  stroke="#aa1c40" stroke-width="3" opacity=".65"/>
+
+            <path d="M1190 665L1530 900"
+                  stroke="#1659c9" stroke-width="3" opacity=".8"/>
+
+            <path d="M1135 670L1000 900"
+                  stroke="#e74660" stroke-width="10"
+                  stroke-dasharray="22 40" opacity=".2"/>
+
+            <!-- Деревья -->
+
+            <g fill="#040817">
+
+                <path d="M720 720L770 430L820 720Z"/>
+                <path d="M680 720L720 490L760 720Z"/>
+                <path d="M1420 750L1490 345L1560 750Z"/>
+                <path d="M1480 770L1550 430L1620 770Z"/>
+
+            </g>
+
+            <!-- Туман -->
+
+            <g filter="url(#blur)" opacity=".18">
+                <ellipse cx="1100" cy="677" rx="490" ry="24"
+                         fill="#377cff"/>
+                <ellipse cx="780" cy="720" rx="400" ry="30"
+                         fill="#a32754"/>
+            </g>
+
+        </svg>
+
+    </div>
+
+    <div class="hero-shade"></div>
+
+    <canvas id="particles"></canvas>
+
+    <div class="container hero-content">
+
+        <div class="hero-label mono">
+            INDEPENDENT GAME DEVELOPMENT
+        </div>
+
+        <h1>
+            <span class="gent">GENT</span>
+            <span class="studio">STUDIO</span>
+        </h1>
+
+        <p class="hero-description">
+            Мы создаём не просто игры.
+            Мы создаём <strong>миры, которые остаются
+            с тобой</strong> после выхода из игры.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a class="btn btn-primary" href="#games">
+                Наши игры <span>→</span>
+            </a>
+
+            <a class="btn btn-secondary" href="#about">
+                О студии <span>↗</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-bottom mono">
+
+        <a href="#about" class="scroll-indicator">
+            <div class="mouse"></div>
+            ПРОКРУТИТЕ ВНИЗ
+        </a>
+
+        <span>01 / 05 &nbsp; — &nbsp; GENT STUDIO</span>
+
+    </div>
+
+</section>
+
+<!-- БЕГУЩАЯ СТРОКА -->
+
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-content" id="marquee"></div>
+</div>
+
+<!-- О СТУДИИ -->
+
+<section class="section about" id="about">
+
+    <div class="container">
+
+        <div class="about-grid">
+
+            <div class="about-text reveal">
+
+                <div class="section-kicker mono">
+                    01 // Кто мы
+                </div>
+
+                <h2 class="section-title">
+                    О НАШЕЙ<br>
+                    <span class="outline">СТУДИИ</span><span class="red">.</span>
+                </h2>
+
+                <p>
+                    <strong>Gent Studio</strong> — независимая команда
+                    разработчиков видеоигр, объединённая желанием
+                    создавать необычные игровые миры,
+                    запоминающиеся истории и собственную атмосферу.
+                </p>
+
+                <p>
+                    Мы экспериментируем с жанрами, визуальным стилем,
+                    звуковым дизайном и игровыми механиками.
+                    От тревожных коридоров заброшенного отеля
+                    до опасных миров, в которых каждое решение
+                    имеет значение.
+                </p>
+
+                <p>
+                    <strong>
+                        Два разработчика. Одна студия.
+                        Безграничное количество идей.
+                    </strong>
+                </p>
+
+            </div>
+
+            <div class="about-visual reveal">
+
+                <span class="about-corner tl mono">
+                    GS // IDENTITY
+                </span>
+
+                <div class="about-symbol">
+
+                    <div class="orbit"></div>
+                    <div class="orbit second"></div>
+
+                    <div class="brand-icon">
+                        <i></i><i></i><i></i>
+                    </div>
+
+                </div>
+
+                <span class="about-corner br mono">
+                    INDEPENDENT BY DESIGN
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="stats reveal">
+
+            <div class="stat">
+
+                <span class="stat-number red">02</span>
+
+                <span class="stat-label mono">
+                    Разработчика
+                </span>
+
+            </div>
+
+            <div class="stat">
+
+                <span class="stat-number">05</span>
+
+                <span class="stat-label mono">
+                    Наших игр
+                </span>
+
+            </div>
+
+            <div class="stat">
+
+                <span class="stat-number blue">03</span>
+
+                <span class="stat-label mono">
+                    Ожидаемых проекта
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- НАШИ ИГРЫ -->
+
+<section class="section games" id="games">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div>
+
+                <div class="section-kicker mono">
+                    02 // Библиотека проектов
+                </div>
+
+                <h2 class="section-title">
+                    НАШИ <span class="outline">ИГРЫ</span><span class="red">.</span>
+                </h2>
+
+            </div>
+
+            <p>
+                Исследуйте игровые вселенные Gent Studio.
+                Нажмите на проект, чтобы узнать о нём больше.
+            </p>
+
+        </div>
+
+        <div class="games-grid" id="gamesGrid"></div>
+
+    </div>
+
+</section>
+
+<!-- БУДУЩИЕ ПРОЕКТЫ -->
+
+<section class="section upcoming" id="upcoming">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div>
+
+                <div class="section-kicker mono">
+                    03 // Coming soon
+                </div>
+
+                <h2 class="section-title">
+                    В <span class="outline">РАЗРАБОТКЕ</span><span class="blue">.</span>
+                </h2>
+
+            </div>
+
+            <p>
+                Новые истории и вселенные, которые мы готовим
+                для наших игроков.
+            </p>
+
+        </div>
+
+        <div class="upcoming-list" id="upcomingList"></div>
+
+    </div>
+
+</section>
+
+<!-- КОМАНДА -->
+
+<section class="section team" id="team">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div>
+
+                <div class="section-kicker mono">
+                    04 // Люди за проектами
+                </div>
+
+                <h2 class="section-title">
+                    НАША <span class="outline">КОМАНДА</span><span class="red">.</span>
+                </h2>
+
+            </div>
+
+            <p>
+                За каждой механикой, каждой локацией
+                и каждым звуком стоят люди,
+                которые любят создавать игры.
+            </p>
+
+        </div>
+
+        <div class="team-grid">
+
+            <article class="member reveal" style="--accent:#ff3456">
+
+                <div class="member-top">
+
+                    <div class="avatar">
+                        <span>A</span>
+                    </div>
+
+                    <span class="member-id mono">
+                        GS — 01
+                    </span>
+
+                </div>
+
+                <h3>anadore</h3>
+
+                <div class="member-sub mono">
+                    Game Design / Audio / Narrative
+                </div>
+
+                <div class="roles">
+
+                    <span class="role">Геймдизайнер</span>
+                    <span class="role">Саунддизайнер</span>
+                    <span class="role">Сценарист</span>
+
+                </div>
+
+                <p class="member-description">
+                    Создаёт игровые концепции, продумывает механику
+                    и сценарии, работает над звуковым оформлением
+                    и атмосферой проектов студии.
+                </p>
+
+            </article>
+
+            <article class="member reveal" style="--accent:#477fff">
+
+                <div class="member-top">
+
+                    <div class="avatar">
+                        <span>D</span>
+                    </div>
+
+                    <span class="member-id mono">
+                        GS — 02
+                    </span>
+
+                </div>
+
+                <h3>dyrachyoxx</h3>
+
+                <div class="member-sub mono">
+                    Programming / Level Design / Tech Art
+                </div>
+
+                <div class="roles">
+
+                    <span class="role">Программист</span>
+                    <span class="role">Левел-дизайнер</span>
+                    <span class="role">Технический художник</span>
+
+                </div>
+
+                <p class="member-description">
+                    Воплощает игровые идеи в коде, создаёт уровни,
+                    разрабатывает технические решения и визуальные
+                    эффекты, наполняющие игровые миры жизнью.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ФИНАЛ -->
+
+<section class="final">
+
+    <div class="container reveal">
+
+        <h2>
+            СОЗДАЁМ МИРЫ.<br>
+            <span>СОЗДАЁМ ИСТОРИИ.</span>
+        </h2>
+
+        <p>
+            Это только начало. Добро пожаловать в Gent Studio.
+        </p>
+
+        <a href="#games" class="btn btn-primary">
+            Исследовать проекты <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ПОДВАЛ -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-info">
+
+                <a href="#home" class="brand">
+
+                    <div class="brand-icon">
+                        <i></i><i></i><i></i>
+                    </div>
+
+                    <div class="brand-name">
+                        GENT
+                        <small>STUDIO</small>
+                    </div>
+
+                </a>
+
+                <p>
+                    Независимая студия разработки видеоигр.
+                    Авторские игровые проекты, необычные миры
+                    и истории, которые хочется исследовать.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <div class="footer-col">
+
+                    <h4>Навигация</h4>
+
+                    <a href="#home">Главная</a>
+                    <a href="#about">О студии</a>
+                    <a href="#games">Наши игры</a>
+                    <a href="#upcoming">В разработке</a>
+                    <a href="#team">Команда</a>
+
+                </div>
+
+                <div class="footer-col">
+
+                    <h4>Проекты</h4>
+
+                    <a href="#games" data-game="0">The Liminal Hotel</a>
+                    <a href="#games" data-game="1">Spirit of the furute</a>
+                    <a href="#games" data-game="2">Adal shoot</a>
+                    <a href="#games" data-game="3">Stalker Ejection</a>
+                    <a href="#games" data-game="4">Зимняя Тень</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="year"></span> Gent Studio.
+                Все права защищены.
+            </span>
+
+            <a href="#home" class="back-top mono">
+                НАВЕРХ ↑
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- ОКНО ИГРЫ -->
+
+<div class="modal" id="gameModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="modalTitle">
+
+    <div class="modal-box">
+
+        <button class="modal-close" id="modalClose"
+                aria-label="Закрыть">
+            ×
+        </button>
+
+        <div class="modal-art" id="modalArt"></div>
+
+        <div class="modal-content">
+
+            <div class="section-kicker mono" id="modalGenre"></div>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <div class="modal-meta" id="modalMeta"></div>
+
+            <div id="modalAction"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.documentElement.classList.add("js");
+
+/* =================================
+   ГРАФИКА ИГРОВЫХ ПРОЕКТОВ
+================================= */
+
+function svgScene(content, background="#080b15"){
+
+    return `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 900 500"
+         preserveAspectRatio="xMidYMid slice"
+         aria-hidden="true">
+
+        <rect width="900" height="500" fill="${background}"/>
+
+        ${content}
+
+    </svg>
+    `;
+}
+
+/* THE LIMINAL HOTEL */
+
+function hotelArt(){
+
+    let lights="";
+    let doors="";
+
+    for(let i=0;i<7;i++){
+
+        const z=i/7;
+
+        const left=25+z*410;
+        const right=875-z*410;
+
+        const top=15+z*215;
+        const bottom=495-z*220;
+
+        const width=(1-z)*66;
+
+        doors+=`
+        <path d="M${left} ${top+30}
+                 L${left+width} ${top+48}
+                 L${left+width} ${bottom-28}
+                 L${left} ${bottom}"
+              fill="#110b19"
+              stroke="#73324e"
+              stroke-width="${3-z*2}"/>
+
+        <path d="M${right} ${top+30}
+                 L${right-width} ${top+48}
+                 L${right-width} ${bottom-28}
+                 L${right} ${bottom}"
+              fill="#071127"
+              stroke="#244579"
+              stroke-width="${3-z*2}"/>
+
+        <circle cx="${left+width*.7}"
+                cy="${top+(bottom-top)*.6}"
+                r="${4-z*3}"
+                fill="#b88b71"/>
+
+        <circle cx="${right-width*.7}"
+                cy="${top+(bottom-top)*.6}"
+                r="${4-z*3}"
+                fill="#7c9fc4"/>
+        `;
+
+        lights+=`
+        <rect x="${345+z*99}"
+              y="${20+z*201}"
+              width="${210*(1-z)}"
+              height="${9*(1-z)+2}"
+              fill="${i%2?"#ff416b":"#8daaff"}"
+              opacity=".8"/>
+        `;
+    }
+
+    return svgScene(`
+
+        <defs>
+
+            <linearGradient id="hotelFloor" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#3b3158"/>
+                <stop offset="1" stop-color="#090c17"/>
+            </linearGradient>
+
+            <radialGradient id="hallLight">
+                <stop stop-color="#f34871"/>
+                <stop offset="1" stop-color="#5e154400"/>
+            </radialGradient>
+
+        </defs>
+
+        <rect width="900" height="500" fill="#101327"/>
+
+        <path d="M0 0L420 210V285L0 500Z"
+              fill="#3a192b"/>
+
+        <path d="M900 0L480 210V285L900 500Z"
+              fill="#16284e"/>
+
+        <path d="M0 500L420 285H480L900 500Z"
+              fill="url(#hotelFloor)"/>
+
+        <path d="M0 0H900L480 210H420Z"
+              fill="#1e2038"/>
+
+        <path d="M0 0L420 210M0 500L420 285"
+              fill="none" stroke="#b33b60" stroke-width="4"/>
+
+        <path d="M900 0L480 210M900 500L480 285"
+              fill="none" stroke="#345a98" stroke-width="4"/>
+
+        ${doors}
+
+        ${lights}
+
+        <circle cx="450" cy="250" r="200"
+                fill="url(#hallLight)" opacity=".6"/>
+
+        <rect x="421" y="208" width="58" height="78"
+              fill="#100815" stroke="#ff2858" stroke-width="3"/>
+
+        <rect x="428" y="214" width="44" height="70"
+              fill="#6d1232"/>
+
+        <ellipse cx="450" cy="237" rx="6" ry="8" fill="#08040b"/>
+
+        <path d="M442 245Q450 239 458 245
+                 L464 270H457V284H444V270H437Z"
+              fill="#08040b"/>
+
+        <path d="M235 500L440 285M665 500L460 285"
+              stroke="#66324b" stroke-width="3"/>
+
+        <path d="M450 500V285"
+              stroke="#a32850" stroke-width="3" opacity=".4"/>
+
+    `);
+}
+
+/* SPIRIT OF THE FURUTE */
+
+function spiritArt(){
+
+    let trees="";
+
+    for(let i=0;i<17;i++){
+
+        const x=i*60-30;
+        const h=90+(i*79)%230;
+
+        trees+=`
+        <path d="M${x} 410
+                 L${x+45} ${410-h}
+                 L${x+90} 410Z"
+              fill="${i%2?"#061323":"#0b1a31"}"/>
+        `;
+    }
+
+    return svgScene(`
+
+        <defs>
+
+            <radialGradient id="spiritSky">
+                <stop stop-color="#376bba"/>
+                <stop offset="1" stop-color="#060c1d"/>
+            </radialGradient>
+
+            <linearGradient id="spiritGhost" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#e5faff"/>
+                <stop offset="1" stop-color="#5c9cff" stop-opacity="0"/>
+            </linearGradient>
+
+        </defs>
+
+        <rect width="900" height="500" fill="url(#spiritSky)"/>
+
+        <circle cx="650" cy="125" r="94"
+                fill="#b3d7ff" opacity=".75"/>
+
+        <circle cx="690" cy="103" r="90"
+                fill="#315994" opacity=".7"/>
+
+        ${trees}
+
+        <path d="M0 395Q200 355 450 400T900 370V500H0Z"
+              fill="#070d19"/>
+
+        <path d="M100 350V240L245 135L390 240V350Z"
+              fill="#080d19"/>
+
+        <path d="M65 252L245 115L420 252"
+              stroke="#050813" stroke-width="24" fill="none"/>
+
+        <rect x="145" y="250" width="45" height="60" fill="#a92e50"/>
+        <rect x="300" y="250" width="45" height="60" fill="#204676"/>
+        <rect x="225" y="255" width="45" height="95" fill="#02050c"/>
+
+        <path d="M545 420
+                 Q550 280 555 200
+                 Q560 130 615 125
+                 Q680 130 683 200
+                 Q700 315 740 420
+                 L680 390L635 445L600 390Z"
+              fill="url(#spiritGhost)" opacity=".75"/>
+
+        <ellipse cx="604" cy="190" rx="8" ry="14" fill="#0a1530"/>
+        <ellipse cx="638" cy="190" rx="8" ry="14" fill="#0a1530"/>
+
+        <path d="M20 395Q300 325 620 390T900 375"
+              fill="none" stroke="#5588d4" stroke-width="35" opacity=".12"/>
+
+    `);
+}
+
+/* ADAL SHOOT */
+
+function adalArt(){
+
+    let buildings="";
+
+    for(let i=0;i<17;i++){
+
+        const x=i*58;
+        const height=80+(i*71)%260;
+        const y=450-height;
+
+        buildings+=`
+        <rect x="${x}" y="${y}" width="55" height="${height}"
+              fill="${i%2?"#101529":"#0b1021"}"/>
+
+        <rect x="${x+8}" y="${y+15}" width="4" height="22"
+              fill="${i%2?"#ff3156":"#2c76ff"}"/>
+
+        <rect x="${x+22}" y="${y+15}" width="4" height="22"
+              fill="#3b5273"/>
+
+        <rect x="${x+36}" y="${y+15}" width="4" height="22"
+              fill="#3b5273"/>
+        `;
+    }
+
+    return svgScene(`
+
+        <defs>
+
+            <linearGradient id="adalSky" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#510b26"/>
+                <stop offset=".55" stop-color="#1a1635"/>
+                <stop offset="1" stop-color="#0c3885"/>
+            </linearGradient>
+
+        </defs>
+
+        <rect width="900" height="500" fill="url(#adalSky)"/>
+
+        <circle cx="640" cy="190" r="140" fill="#f3284e" opacity=".7"/>
+
+        <g stroke="#21152d" stroke-width="9">
+            <path d="M420 155H850M420 185H850M420 215H850M420 245H850"/>
+        </g>
+
+        ${buildings}
+
+        <path d="M0 440H900V500H0Z" fill="#050812"/>
+
+        <g fill="#070b15">
+
+            <circle cx="565" cy="213" r="36"/>
+
+            <path d="M515 250
+                     Q565 225 615 250
+                     L655 340L620 365
+                     L603 310L620 470
+                     H565L550 375L525 470
+                     H465L500 320L460 350
+                     L440 323Z"/>
+
+            <path d="M545 188L574 168L610 187L616 214L538 210Z"/>
+
+        </g>
+
+        <path d="M570 206H607"
+              stroke="#ff3156" stroke-width="7"/>
+
+        <path d="M475 257L545 232M610 250L650 337"
+              stroke="#266dff" stroke-width="4"/>
+
+        <g stroke="#ff3156" stroke-width="2" opacity=".6">
+            <path d="M40 110L340 175"/>
+            <path d="M80 135L370 200"/>
+        </g>
+
+        <path d="M680 355L880 300"
+              stroke="#477fff" stroke-width="3"/>
+
+    `);
+}
+
+/* STALKER EJECTION */
+
+function stalkerArt(){
+
+    return svgScene(`
+
+        <defs>
+
+            <linearGradient id="zoneSky" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#230d19"/>
+                <stop offset=".6" stop-color="#a53128"/>
+                <stop offset="1" stop-color="#261b21"/>
+            </linearGradient>
+
+        </defs>
+
+        <rect width="900" height="500" fill="url(#zoneSky)"/>
+
+        <circle cx="590" cy="175" r="108"
+                fill="#ff673b" opacity=".75"/>
+
+        <path d="M0 110Q200 35 375 108T900 80V0H0Z"
+              fill="#220e1b" opacity=".8"/>
+
+        <path d="M0 210Q230 140 400 180T900 130"
+              stroke="#421722" stroke-width="42"
+              fill="none" opacity=".65"/>
+
+        <path d="M650 0L600 95L635 90L565 230L615 125L575 135Z"
+              fill="#ffd1a2"/>
+
+        <path d="M0 330L130 255L225 305L340 250L450 310
+                 L610 260L730 295L900 215V500H0Z"
+              fill="#281922"/>
+
+        <g fill="#0c1017">
+
+            <path d="M160 390
+                     Q195 265 155 140
+                     H275
+                     Q235 265 280 390Z"/>
+
+            <path d="M280 390
+                     Q325 270 288 190
+                     H385
+                     Q350 270 390 390Z"/>
+
+            <rect x="90" y="330" width="450" height="95"/>
+
+            <rect x="405" y="175" width="23" height="175"/>
+
+            <rect x="449" y="115" width="19" height="235"/>
+
+        </g>
+
+        <path d="M155 140H275M288 190H385"
+              stroke="#8c3b35" stroke-width="8"/>
+
+        <g stroke="#101017" stroke-width="7" fill="none">
+
+            <path d="M670 450L725 100L780 450"/>
+            <path d="M687 345H763M700 250H750M710 170H740"/>
+            <path d="M686 350L750 250M764 350L700 250"/>
+            <path d="M670 180H780M650 230H800"/>
+
+        </g>
+
+        <path d="M0 250Q250 350 650 230Q800 280 900 230"
+              fill="none" stroke="#0b0c11" stroke-width="3"/>
+
+        <path d="M0 400Q330 350 560 420T900 395V500H0Z"
+              fill="#090c13"/>
+
+        <g fill="#03060c">
+            <circle cx="560" cy="305" r="20"/>
+            <path d="M535 326Q560 310 585 326
+                     L600 390L582 412L580 470
+                     H560L555 413L540 470H520Z"/>
+        </g>
+
+    `);
+}
+
+/* ЗИМНЯЯ ТЕНЬ */
+
+function winterArt(){
+
+    let trees="";
+    let snow="";
+
+    for(let i=0;i<15;i++){
+
+        const x=i*70-50;
+        const h=150+(i*91)%230;
+
+        trees+=`
+        <path d="M${x} 430
+                 L${x+60} ${430-h}
+                 L${x+120} 430Z"
+              fill="${i%2?"#112a48":"#1c3655"}"/>
+
+        <path d="M${x+30} ${430-h*.5}
+                 L${x+60} ${430-h}
+                 L${x+88} ${430-h*.5}
+                 L${x+60} ${430-h*.64}Z"
+              fill="#94aecb"/>
+        `;
+    }
+
+    for(let i=0;i<130;i++){
+
+        snow+=`
+        <circle cx="${(i*149)%900}"
+                cy="${(i*83)%500}"
+                r="${1+i%3}"
+                fill="#e1f3ff"
+                opacity="${.25+(i%6)*.1}"/>
+        `;
+    }
+
+    return svgScene(`
+
+        <defs>
+
+            <linearGradient id="winterSky" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#152a50"/>
+                <stop offset="1" stop-color="#7796bc"/>
+            </linearGradient>
+
+        </defs>
+
+        <rect width="900" height="500" fill="url(#winterSky)"/>
+
+        <circle cx="620" cy="130" r="85"
+                fill="#d6eaff" opacity=".75"/>
+
+        <path d="M0 300L200 80L340 250L500 150L660 270
+                 L830 140L900 220V500H0Z"
+              fill="#607da1"/>
+
+        ${trees}
+
+        <path d="M0 375Q200 310 450 385T900 350V500H0Z"
+              fill="#9eb6ce"/>
+
+        <path d="M0 430Q150 375 380 420T900 395V500H0Z"
+              fill="#758eac"/>
+
+        <g fill="#091325">
+
+            <ellipse cx="560" cy="218" rx="24" ry="32"/>
+
+            <path d="M530 245
+                     Q560 227 590 245
+                     L630 390L590 380L588 465
+                     H565L555 380L540 465
+                     H515L520 380L495 390Z"/>
+
+        </g>
+
+        <circle cx="551" cy="215" r="3.5" fill="#ff3155"/>
+        <circle cx="568" cy="215" r="3.5" fill="#ff3155"/>
+
+        ${snow}
+
+    `);
+}
+
+/* ПАВШИЙ ИМПЕРАТОР */
+
+function emperorArt(){
+
+    return svgScene(`
+
+        <defs>
+
+            <radialGradient id="crownGlow">
+                <stop stop-color="#9c4920"/>
+                <stop offset="1" stop-color="#190e18"/>
+            </radialGradient>
+
+        </defs>
+
+        <rect width="900" height="500" fill="url(#crownGlow)"/>
+
+        <circle cx="450" cy="245" r="190"
+                fill="none" stroke="#ac7440" stroke-width="2"/>
+
+        <circle cx="450" cy="245" r="175"
+                fill="none" stroke="#ac7440" stroke-width="1"/>
+
+        <path d="M240 150
+                 L350 240L450 90L550 240L660 150
+                 L595 365H305Z"
+              fill="#5c351f" stroke="#e6aa5c" stroke-width="10"/>
+
+        <path d="M305 320H595M325 345H575"
+              stroke="#ebb466" stroke-width="8"/>
+
+        <path d="M450 195L480 235L450 275L420 235Z"
+              fill="#e22a42" stroke="#e6aa5c" stroke-width="6"/>
+
+        <path d="M480 120L440 175L465 220L420 280L450 340L425 390"
+              stroke="#160d14" stroke-width="13" fill="none"/>
+
+        <circle cx="240" cy="150" r="14" fill="#e6aa5c"/>
+        <circle cx="450" cy="90" r="14" fill="#e6aa5c"/>
+        <circle cx="660" cy="150" r="14" fill="#e6aa5c"/>
+
+    `);
+}
+
+/* ТИХИЙ ОМУТ */
+
+function lakeArt(){
+
+    let reeds="";
+
+    for(let i=0;i<25;i++){
+
+        let x=(i*89)%900;
+
+        reeds+=`
+        <path d="M${x} 500
+                 Q${x-15} 410 ${x+12} ${325+(i*32)%100}"
+              stroke="#071920"
+              stroke-width="5"
+              fill="none"/>
+        `;
+    }
+
+    return svgScene(`
+
+        <defs>
+
+            <linearGradient id="lakeSky" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#06101b"/>
+                <stop offset="1" stop-color="#31636b"/>
+            </linearGradient>
+
+        </defs>
+
+        <rect width="900" height="500" fill="url(#lakeSky)"/>
+
+        <circle cx="450" cy="155" r="83"
+                fill="#a9d3cf" opacity=".55"/>
+
+        <path d="M0 280L60 145L120 280L205 100L300 280
+                 L380 180L420 280L520 175L610 280
+                 L725 90L780 280L850 140L900 280V340H0Z"
+              fill="#0a232e"/>
+
+        <rect x="0" y="270" width="900" height="230"
+              fill="#0b2935"/>
+
+        <g stroke="#54949a" fill="none" opacity=".4">
+            <ellipse cx="450" cy="345" rx="80" ry="12" stroke-width="3"/>
+            <ellipse cx="450" cy="345" rx="140" ry="23" stroke-width="3"/>
+            <ellipse cx="450" cy="345" rx="220" ry="37" stroke-width="2"/>
+            <ellipse cx="450" cy="345" rx="310" ry="55" stroke-width="2"/>
+        </g>
+
+        <path d="M430 345Q420 295 450 280Q480 295 470 345Z"
+              fill="#030b12"/>
+
+        <circle cx="440" cy="315" r="3" fill="#8ddacc"/>
+        <circle cx="460" cy="315" r="3" fill="#8ddacc"/>
+
+        ${reeds}
+
+    `);
+}
+
+/* =================================
+   ДАННЫЕ ОБ ИГРАХ
+
+   Здесь можно изменить описания,
+   жанры и добавить ссылки.
+================================= */
+
+const games=[
+
+    {
+        title:"The Liminal Hotel",
+        fullTitle:"The Liminal Hotel Demo by Gent Studio",
+        genre:"Психологический хоррор",
+        badge:"DEMO",
+        color:"#ff4262",
+        art:hotelArt,
+
+        short:
+        "Бесконечные коридоры. Знакомые номера. Отель, из которого не так просто выбраться.",
+
+        description:
+        "Демонстрационный проект Gent Studio, посвящённый тревожной атмосфере лиминальных пространств. Исследуйте загадочный отель, где привычные помещения постепенно перестают казаться безопасными.",
+
+        status:"Демонстрационная версия",
+
+        link:""
+    },
+
+    {
+        title:"Spirit of the furute",
+        fullTitle:"Spirit of the furute",
+        genre:"Паранормальный хоррор",
+        badge:"GENT STUDIO",
+        color:"#669cff",
+        art:spiritArt,
+
+        short:
+        "Исследуйте паранормальные явления и узнайте, что скрывается в темноте.",
+
+        description:
+        "Проект о расследовании паранормальных явлений. Используйте оборудование охотника, собирайте доказательства, общайтесь с призраками и определяйте их вид. Каждая встреча с потусторонним миром может стать последней.",
+
+        status:"Проект Gent Studio",
+
+        link:""
+    },
+
+    {
+        title:"Adal shoot",
+        fullTitle:"Adal shoot",
+        genre:"Экшен / Шутер",
+        badge:"ADAL",
+        color:"#ff315b",
+        art:adalArt,
+
+        short:
+        "Динамичные столкновения и напряжённая атмосфера вселенной Adal.",
+
+        description:
+        "Игровой проект Gent Studio в жанре шутера. Погрузитесь в атмосферу вселенной Adal, где скорость реакции и решения игрока определяют ход противостояния.",
+
+        status:"Проект Gent Studio",
+
+        link:""
+    },
+
+    {
+        title:"Stalker Ejection",
+        fullTitle:"Stalker Ejection",
+        genre:"Выживание / Атмосферный экшен",
+        badge:"EJECTION",
+        color:"#ff7048",
+        art:stalkerArt,
+
+        short:
+        "Опасные территории, заброшенные объекты и неизвестность за каждым поворотом.",
+
+        description:
+        "Атмосферный проект о выживании в суровом и опасном мире. Исследуйте заброшенные территории и столкнитесь с угрозами, которые скрывает окружающая среда.",
+
+        status:"Проект Gent Studio",
+
+        link:""
+    },
+
+    {
+        title:"Зимняя Тень",
+        fullTitle:"Зимняя Тень",
+        genre:"Мистика / Хоррор",
+        badge:"GENT STUDIO",
+        color:"#9fc8ff",
+        art:winterArt,
+
+        short:
+        "Холод. Тишина. И чьи-то следы на свежем снегу.",
+
+        description:
+        "Мистический проект в атмосфере зимней изоляции. Среди заснеженных деревьев и бесконечной тишины скрывается нечто, что лучше было не тревожить.",
+
+        status:"Проект Gent Studio",
+
+        link:""
+    }
+
+];
+
+/* БУДУЩИЕ ИГРЫ */
+
+const upcoming=[
+
+    {
+        title:"Adal Shoot / universe Adal",
+        fullTitle:"Adal Shoot / universe Adal",
+        genre:"Расширение вселенной Adal",
+        status:"В разработке",
+        color:"#ff3659",
+        art:adalArt,
+
+        description:
+        "Будущий проект Gent Studio, посвящённый развитию игровой вселенной Adal. Подробности о мире, игровых механиках и истории будут раскрыты позднее.",
+
+        link:""
+    },
+
+    {
+        title:"Павший император",
+        fullTitle:"Новелла «Павший император»",
+        genre:"Визуальная новелла",
+        status:"Ожидается",
+        color:"#e2a655",
+        art:emperorArt,
+
+        description:
+        "Будущая визуальная новелла Gent Studio. История о власти, падении и судьбе императора. Больше информации о проекте команда представит в дальнейшем.",
+
+        link:""
+    },
+
+    {
+        title:"Тихий омут",
+        fullTitle:"Тихий омут",
+        genre:"Новый проект Gent Studio",
+        status:"Ожидается",
+        color:"#50c7c9",
+        art:lakeArt,
+
+        description:
+        "Один из будущих проектов Gent Studio. Иногда самое страшное скрывается под совершенно спокойной поверхностью. Подробности будут раскрыты позднее.",
+
+        link:""
+    }
+
+];
+
+const allGames=[...games,...upcoming];
+
+/* СОЗДАНИЕ КАРТОЧЕК */
+
+const gamesGrid=document.getElementById("gamesGrid");
+
+games.forEach((game,index)=>{
+
+    const card=document.createElement("article");
+
+    card.className="game-card reveal";
+
+    card.style.setProperty("--accent",game.color);
+
+    card.setAttribute("tabindex","0");
+    card.setAttribute("role","button");
+
+    card.setAttribute(
+        "aria-label",
+        "Подробнее об игре "+game.fullTitle
+    );
+
+    card.innerHTML=`
+
+        <div class="game-art">
+            ${game.art()}
+        </div>
+
+        <div class="game-overlay"></div>
+
+        <div class="game-top">
+
+            <span class="game-id mono">
+                GS // ${String(index+1).padStart(2,"0")}
+            </span>
+
+            <span class="game-badge mono">
+                ${game.badge}
+            </span>
+
+        </div>
+
+        <div class="game-info">
+
+            <div class="game-genre mono">
+                ${game.genre}
+            </div>
+
+            <h3 class="game-title">
+                ${game.title}
+            </h3>
+
+            <p class="game-desc">
+                ${game.short}
+            </p>
+
+            <div class="game-link">
+                Подробнее <span>→</span>
+            </div>
+
+        </div>
+
+        <span class="game-arrow">↗</span>
+
+    `;
+
+    card.addEventListener("click",()=>{
+        openGame(index);
+    });
+
+    card.addEventListener("keydown",event=>{
+
+        if(event.key==="Enter"||event.key===" "){
+
+            event.preventDefault();
+            openGame(index);
+
+        }
+
+    });
+
+    gamesGrid.appendChild(card);
+
+});
+
+/* СОЗДАНИЕ ОЖИДАЕМЫХ ИГР */
+
+const upcomingList=document.getElementById("upcomingList");
+
+upcoming.forEach((game,index)=>{
+
+    const item=document.createElement("article");
+
+    item.className="upcoming-item reveal";
+
+    item.style.setProperty("--accent",game.color);
+
+    item.setAttribute("tabindex","0");
+    item.setAttribute("role","button");
+
+    item.innerHTML=`
+
+        <span class="upcoming-number mono">
+            ${String(index+1).padStart(2,"0")}
+        </span>
+
+        <div class="upcoming-cover">
+            ${game.art()}
+        </div>
+
+        <div class="upcoming-info">
+
+            <h3>${game.title}</h3>
+
+            <p>${game.genre}</p>
+
+        </div>
+
+        <div class="upcoming-status mono">
+            ${game.status}
+        </div>
+
+    `;
+
+    item.addEventListener("click",()=>{
+        openGame(games.length+index);
+    });
+
+    item.addEventListener("keydown",event=>{
+
+        if(event.key==="Enter"||event.key===" "){
+
+            event.preventDefault();
+            openGame(games.length+index);
+
+        }
+
+    });
+
+    upcomingList.appendChild(item);
+
+});
+
+/* ОКНО ПОДРОБНОСТЕЙ */
+
+const modal=document.getElementById("gameModal");
+const modalClose=document.getElementById("modalClose");
+
+let previousFocus=null;
+
+function openGame(index){
+
+    const game=allGames[index];
+
+    if(!game)return;
+
+    previousFocus=document.activeElement;
+
+    document.getElementById("modalArt").innerHTML=game.art();
+
+    document.getElementById("modalTitle").textContent=
+        game.fullTitle;
+
+    document.getElementById("modalGenre").textContent=
+        game.genre;
+
+    document.getElementById("modalGenre").style.color=
+        game.color;
+
+    document.getElementById("modalDescription").textContent=
+        game.description;
+
+    document.getElementById("modalMeta").innerHTML=`
+
+        <span>Разработчик: Gent Studio</span>
+        <span>${game.status}</span>
+
+    `;
+
+    const action=document.getElementById("modalAction");
+
+    action.innerHTML="";
+
+    if(game.link){
+
+        const button=document.createElement("a");
+
+        button.className="btn btn-primary";
+        button.href=game.link;
+        button.target="_blank";
+        button.rel="noopener noreferrer";
+        button.style.marginTop="25px";
+        button.textContent="Перейти на страницу игры →";
+
+        action.appendChild(button);
+
+    }else{
+
+        const note=document.createElement("p");
+
+        note.className="modal-note";
+
+        note.textContent=index>=games.length
+            ?"Дата выхода пока не объявлена."
+            :"Ссылка на страницу игры будет добавлена позднее.";
+
+        action.appendChild(note);
+
+    }
+
+    modal.classList.add("open");
+
+    document.body.style.overflow="hidden";
+
+    modal.querySelector(".modal-box").scrollTop=0;
+
+    modalClose.focus();
+
+}
+
+function closeGame(){
+
+    modal.classList.remove("open");
+
+    document.body.style.overflow="";
+
+    if(previousFocus)previousFocus.focus();
+
+}
+
+modalClose.addEventListener("click",closeGame);
+
+modal.addEventListener("click",event=>{
+
+    if(event.target===modal){
+        closeGame();
+    }
+
+});
+
+document.addEventListener("keydown",event=>{
+
+    if(!modal.classList.contains("open"))return;
+
+    if(event.key==="Escape"){
+        closeGame();
+    }
+
+    if(event.key==="Tab"){
+
+        const elements=modal.querySelectorAll("button,a[href]");
+
+        const first=elements[0];
+        const last=elements[elements.length-1];
+
+        if(event.shiftKey&&document.activeElement===first){
+
+            event.preventDefault();
+            last.focus();
+
+        }else if(!event.shiftKey&&document.activeElement===last){
+
+            event.preventDefault();
+            first.focus();
+
+        }
+
+    }
+
+});
+
+document.querySelectorAll("[data-game]").forEach(link=>{
+
+    link.addEventListener("click",event=>{
+
+        event.preventDefault();
+
+        openGame(Number(link.dataset.game));
+
+    });
+
+});
+
+/* БЕГУЩАЯ СТРОКА */
+
+const marqueeNames=[
+
+    "Gent Studio",
+    "The Liminal Hotel",
+    "Spirit of the furute",
+    "Adal Shoot",
+    "Stalker Ejection",
+    "Зимняя Тень",
+    "Independent Games"
+
+];
+
+const group=`
+
+    <div class="marquee-group">
+
+        ${marqueeNames.map(name=>`
+
+            <span>${name}</span>
+            <b>✦</b>
+
+        `).join("")}
+
+    </div>
+
+`;
+
+document.getElementById("marquee").innerHTML=group+group;
+
+/* МЕНЮ */
+
+const header=document.getElementById("header");
+const nav=document.getElementById("nav");
+const mobileToggle=document.getElementById("mobileToggle");
+
+mobileToggle.addEventListener("click",()=>{
+
+    const opened=nav.classList.toggle("open");
+
+    mobileToggle.textContent=opened?"×":"☰";
+
+    mobileToggle.setAttribute("aria-expanded",String(opened));
+
+});
+
+nav.querySelectorAll("a").forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        nav.classList.remove("open");
+        mobileToggle.textContent="☰";
+
+        mobileToggle.setAttribute("aria-expanded","false");
+
+    });
+
+});
+
+/* АНИМАЦИИ ПРОКРУТКИ */
+
+const sections=document.querySelectorAll("main section[id]");
+
+const navLinks=nav.querySelectorAll("a");
+
+function updateScroll(){
+
+    header.classList.toggle("scrolled",window.scrollY>30);
+
+    const maxScroll=
+        document.documentElement.scrollHeight-window.innerHeight;
+
+    const progress=maxScroll>0
+        ?window.scrollY/maxScroll*100
+        :0;
+
+    document.getElementById("progress").style.width=
+        progress+"%";
+
+    let current="home";
+
+    sections.forEach(section=>{
+
+        if(window.scrollY>=section.offsetTop-180){
+            current=section.id;
+        }
+
+    });
+
+    navLinks.forEach(link=>{
+
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href")==="#"+current
+        );
+
+    });
+
+}
+
+window.addEventListener("scroll",updateScroll,{passive:true});
+
+updateScroll();
+
+/* ПОЯВЛЕНИЕ БЛОКОВ */
+
+if("IntersectionObserver" in window){
+
+    const observer=new IntersectionObserver(entries=>{
+
+        entries.forEach(entry=>{
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },{
+        threshold:.09
+    });
+
+    document.querySelectorAll(".reveal").forEach(element=>{
+
+        observer.observe(element);
+
+    });
+
+}else{
+
+    document.querySelectorAll(".reveal").forEach(element=>{
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+/* КРАСНО-СИНИЕ ЧАСТИЦЫ */
+
+const canvas=document.getElementById("particles");
+
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+
+let width=0;
+let height=0;
+
+const reduceMotion=window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function resizeCanvas(){
+
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+
+    width=canvas.clientWidth;
+    height=canvas.clientHeight;
+
+    canvas.width=width*ratio;
+    canvas.height=height*ratio;
+
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+
+    particles=[];
+
+    const count=width<700?40:100;
+
+    for(let i=0;i<count;i++){
+
+        particles.push({
+
+            x:Math.random()*width,
+            y:Math.random()*height,
+
+            radius:Math.random()*1.8+.25,
+
+            speed:Math.random()*.35+.08,
+
+            alpha:Math.random()*.6+.15,
+
+            phase:Math.random()*Math.PI*2,
+
+            color:Math.random()>.5
+                ?"255,45,80"
+                :"58,120,255"
+
+        });
+
+    }
+
+}
+
+function animateParticles(time){
+
+    ctx.clearRect(0,0,width,height);
+
+    for(const particle of particles){
+
+        particle.y-=particle.speed;
+
+        particle.x+=Math.sin(
+            time*.0006+particle.phase
+        )*.16;
+
+        if(particle.y<0){
+
+            particle.y=height+5;
+            particle.x=Math.random()*width;
+
+        }
+
+        const opacity=particle.alpha*
+            (.7+Math.sin(time*.001+particle.phase)*.3);
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle=`rgba(${particle.color},${opacity})`;
+
+        ctx.fill();
+
+    }
+
+    if(!reduceMotion){
+
+        requestAnimationFrame(animateParticles);
+
+    }
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+requestAnimationFrame(animateParticles);
+
+/* ТЕКУЩИЙ ГОД */
+
+document.getElementById("year").textContent=
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
